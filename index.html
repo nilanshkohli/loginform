@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <!-- Carbon Web Components via CDN -->
+  <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/tag/v2/latest/text-input.min.js"></script>
+  <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/tag/v2/latest/button.min.js"></script>
+  <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/tag/v2/latest/checkbox.min.js"></script>
+  <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/tag/v2/latest/link.min.js"></script>
+  <script type="module" src="https://1.www.s81c.com/common/carbon/web-components/tag/v2/latest/form.min.js"></script>
+  <style>
+    /* Suppress FOUC until custom elements are defined */
+    cds-text-input:not(:defined),
+    cds-button:not(:defined),
+    cds-checkbox:not(:defined),
+    cds-link:not(:defined) {
+      visibility: hidden;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+      background: #f4f4f4;
+      color: #161616;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    /* Carbon gray-10 theme background */
+    .login-wrapper {
+      background: #ffffff;
+      width: 100%;
+      max-width: 400px;
+      padding: 3rem 2rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      border: 1px solid #e0e0e0;
+    }
+
+    .login-title {
+      font-size: 1.75rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 2.25rem;
+      margin: 0 0 1.5rem 0;
+      color: #161616;
+    }
+
+    .login-form cds-form-group {
+      margin-bottom: 1rem;
+    }
+
+    .login-form cds-text-input {
+      width: 100%;
+    }
+
+    .login-options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1rem 0 1.5rem 0;
+    }
+
+    .login-options cds-checkbox {
+      margin: 0;
+    }
+
+    .login-actions {
+      margin-top: 1.5rem;
+    }
+
+    .login-actions cds-button {
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+
+    .login-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      font-size: 0.875rem;
+    }
+
+    .login-links cds-link {
+      display: inline-block;
+    }
+
+    .divider {
+      height: 1px;
+      background: #e0e0e0;
+      margin: 1.5rem 0;
+    }
+  </style>
+</head>
+<body data-carbon-theme="g10">
+  <main class="login-wrapper" role="main" aria-label="Log in">
+    <h1 class="login-title">Log in</h1>
+
+    <form class="login-form" id="loginForm" novalidate>
+      <cds-form-group>
+        <cds-text-input
+          id="userId"
+          label-text="User ID"
+          placeholder="Enter your user ID or email"
+          required
+          autocomplete="username"
+        ></cds-text-input>
+      </cds-form-group>
+
+      <cds-form-group>
+        <cds-text-input
+          id="password"
+          type="password"
+          label-text="Password"
+          placeholder="Enter your password"
+          required
+          autocomplete="current-password"
+        ></cds-text-input>
+      </cds-form-group>
+
+      <div class="login-options">
+        <cds-checkbox id="remember" label-text="Remember user ID"></cds-checkbox>
+        <cds-link href="#" size="sm">Forgot password?</cds-link>
+      </div>
+
+      <div class="login-actions">
+        <cds-button type="submit" kind="primary" size="lg">
+          Continue
+        </cds-button>
+      </div>
+    </form>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <div class="login-links">
+      <cds-link href="#">Create an account</cds-link>
+      <cds-link href="#">Need help?</cds-link>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const userId = document.getElementById('userId');
+      const password = document.getElementById('password');
+      let valid = true;
+
+      if (!userId.value?.trim()) {
+        userId.invalid = true;
+        userId.invalidText = 'User ID or email is required';
+        valid = false;
+      } else {
+        userId.invalid = false;
+      }
+
+      if (!password.value?.trim()) {
+        password.invalid = true;
+        password.invalidText = 'Password is required';
+        valid = false;
+      } else {
+        password.invalid = false;
+      }
+
+      if (valid) {
+        console.log('Log in submitted');
+        // Replace with your auth logic
+      }
+    });
+
+    // Clear invalid state on input
+    ['userId', 'password'].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', function () {
+          if (el.invalid) {
+            el.invalid = false;
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
